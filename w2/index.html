@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>今天吃甚麼？ | What to Eat</title>
+    <style>
+        :root {
+            --bg-color: #fff0f5;
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --accent-pink: #ff5d8f;
+            --bright-pink: #ff8fab;
+            --soft-pink: #ffe5ec;
+            --text-main: #592e3f;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image:
+                radial-gradient(circle at 20% 20%, rgba(255, 143, 171, 0.35) 0%, transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(255, 194, 209, 0.45) 0%, transparent 45%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--text-main);
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 2px solid #ffb3c6;
+            border-radius: 28px;
+            padding: 36px 28px;
+            width: 100%;
+            max-width: 440px;
+            text-align: center;
+            box-shadow: 0 12px 32px rgba(255, 93, 143, 0.22);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 14px;
+            text-decoration: none;
+            color: var(--accent-pink);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            color: var(--accent-pink);
+            margin-bottom: 8px;
+        }
+
+        p.subtitle {
+            color: #b5838d;
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+
+        .result-box {
+            background: var(--soft-pink);
+            border: 2px dashed var(--bright-pink);
+            border-radius: 20px;
+            padding: 28px 16px;
+            margin-bottom: 22px;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.2s ease;
+        }
+
+        .food-emoji {
+            font-size: 2.8rem;
+            margin-bottom: 6px;
+        }
+
+        .food-name {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .btn-pick {
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent-pink), var(--bright-pink));
+            color: #ffffff;
+            border: none;
+            border-radius: 50px;
+            padding: 14px 24px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(255, 93, 143, 0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-bottom: 20px;
+        }
+
+        .btn-pick:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(255, 93, 143, 0.45);
+        }
+
+        .btn-pick:active {
+            transform: scale(0.98);
+        }
+
+        .add-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .add-group input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 2px solid #ffb3c6;
+            border-radius: 14px;
+            outline: none;
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        .add-group input:focus {
+            border-color: var(--accent-pink);
+        }
+
+        .btn-add {
+            background: #ffffff;
+            color: var(--accent-pink);
+            border: 2px solid var(--accent-pink);
+            border-radius: 14px;
+            padding: 10px 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .btn-add:hover {
+            background: var(--accent-pink);
+            color: #ffffff;
+        }
+
+        .count-tip {
+            margin-top: 12px;
+            font-size: 0.85rem;
+            color: #b5838d;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <a href="../index.html" class="back-link">← 返回作品集首頁</a>
+        <h1>今天吃甚麼？ ♡</h1>
+        <p class="subtitle">選擇困難症救星・點按鈕幫你決定！</p>
+
+        <div class="result-box" id="resultBox">
+            <div class="food-emoji" id="foodEmoji">🍽️</div>
+            <div class="food-name" id="foodName">按下按鈕開始抽選</div>
+        </div>
+
+        <button class="btn-pick" onclick="pickFood()">🎲 幫我決定！</button>
+
+        <div class="add-group">
+            <input type="text" id="newFoodInput" placeholder="新增想吃的食物...">
+            <button class="btn-add" onclick="addFood()">新增</button>
+        </div>
+        <div class="count-tip" id="countTip">目前菜單共有 10 種選擇</div>
+    </div>
+
+    <script>
+        const foods = [
+            { name: "滷肉飯", emoji: "🍚" },
+            { name: "牛肉麵", emoji: "🍜" },
+            { name: "鹹酥雞", emoji: "🍗" },
+            { name: "珍珠奶茶 + 雞排", emoji: "🧋" },
+            { name: "義大利麵", emoji: "🍝" },
+            { name: "壽司", emoji: "🍣" },
+            { name: "火鍋", emoji: "🍲" },
+            { name: "越南河粉 (Phở)", emoji: "🥢" },
+            { name: "漢堡薯條", emoji: "🍔" },
+            { name: "水餃", emoji: "🥟" }
+        ];
+
+        function updateCount() {
+            document.getElementById("countTip").textContent = `目前菜單共有 ${foods.length} 種選擇`;
+        }
+
+        function pickFood() {
+            const box = document.getElementById("resultBox");
+            const emojiEl = document.getElementById("foodEmoji");
+            const nameEl = document.getElementById("foodName");
+
+            let count = 0;
+            const interval = setInterval(() => {
+                const rand = foods[Math.floor(Math.random() * foods.length)];
+                emojiEl.textContent = rand.emoji;
+                nameEl.textContent = rand.name;
+                count++;
+                if (count >= 12) {
+                    clearInterval(interval);
+                    box.style.transform = "scale(1.06)";
+                    setTimeout(() => box.style.transform = "scale(1)", 180);
+                }
+            }, 60);
+        }
+
+        function addFood() {
+            const input = document.getElementById("newFoodInput");
+            const val = input.value.trim();
+            if (!val) return;
+            foods.push({ name: val, emoji: "😋" });
+            input.value = "";
+            updateCount();
+            document.getElementById("foodEmoji").textContent = "😋";
+            document.getElementById("foodName").textContent = `已新增：${val}`;
+        }
+    </script>
+
+</body>
+</html>
