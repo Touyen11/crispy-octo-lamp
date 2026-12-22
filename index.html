@@ -1,725 +1,381 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="zh-TW">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kéo Co Dân Gian Việt Nam - Hội Làng</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --red-main: #b71c1c;
-      --red-bright: #e53935;
-      --gold: #f5c542;
-      --gold-dark: #c9971c;
-      --paper: #fdf6e3;
-      --paper-dark: #f2e2ba;
-      --blue-team: #1565c0;
-      --blue-bright: #2196f3;
-      --ink: #3e2723;
-      --shadow: 0 10px 30px rgba(62, 39, 35, 0.25);
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的網頁程式作品集 | Portfolio</title>
+    <style>
+        /* 1. 全局樣式與變數設定 (Tông hồng cute) */
+        :root {
+            --bg-color: #fff0f5;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --card-border: #ffb3c6;
+            --accent-pink: #ff5d8f;
+            --bright-pink: #ff8fab;
+            --soft-pink: #ffe5ec;
+            --text-main: #592e3f;
+            --text-muted: #b5838d;
+            --locked-bg: rgba(255, 229, 236, 0.55);
+            --locked-border: rgba(255, 143, 171, 0.5);
+        }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
-    body {
-      font-family: 'Be Vietnam Pro', sans-serif;
-      color: var(--ink);
-      min-height: 100vh;
-      background-color: var(--paper);
-      background-image:
-        radial-gradient(circle at 50% 0%, rgba(183, 28, 28, 0.14), transparent 55%),
-        radial-gradient(circle at 10% 90%, rgba(245, 197, 66, 0.2), transparent 45%),
-        repeating-linear-gradient(45deg, rgba(139, 69, 19, 0.03) 0, rgba(139, 69, 19, 0.03) 2px, transparent 2px, transparent 10px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 16px;
-    }
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(255, 143, 171, 0.35) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(255, 194, 209, 0.45) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.6) 0%, transparent 60%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
 
-    /* Viền hoa văn lễ hội phía trên */
-    .festival-banner {
-      width: 100%;
-      max-width: 980px;
-      text-align: center;
-      padding: 18px 20px;
-      background: linear-gradient(135deg, #8e0000 0%, #c62828 50%, #8e0000 100%);
-      color: var(--gold);
-      border: 3px solid var(--gold);
-      border-radius: 16px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-      position: relative;
-      overflow: hidden;
-    }
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
 
-    .festival-banner::before,
-    .festival-banner::after {
-      content: "❋";
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 2rem;
-      opacity: 0.6;
-    }
-    .festival-banner::before { left: 18px; }
-    .festival-banner::after { right: 18px; }
+        /* 2. 個人大頭貼與名字區塊 */
+        .profile-section {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeInDown 1s ease-out;
+        }
 
-    .festival-banner h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.6rem, 4vw, 2.5rem);
-      letter-spacing: 1px;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
-    }
+        .avatar-wrapper {
+            position: relative;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            padding: 5px;
+            background: linear-gradient(135deg, var(--accent-pink), #ffc2d1);
+            box-shadow: 0 8px 25px rgba(255, 93, 143, 0.35);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
 
-    .festival-banner p {
-      color: #fff3cd;
-      font-size: 0.95rem;
-      margin-top: 4px;
-    }
+        .avatar-wrapper:hover {
+            transform: scale(1.08) rotate(3deg);
+            box-shadow: 0 12px 32px rgba(255, 93, 143, 0.5);
+        }
 
-    .container {
-      width: 100%;
-      max-width: 980px;
-    }
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #ffffff;
+            background-color: #ffe5ec;
+        }
 
-    .card {
-      background: rgba(255, 250, 235, 0.94);
-      border: 2px solid var(--gold-dark);
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
+        .profile-name {
+            margin-top: 15px;
+            font-size: 1.9rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: var(--accent-pink);
+            text-shadow: 0 2px 10px rgba(255, 143, 171, 0.3);
+        }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));gap: 18px;
-    }
+        .profile-subtitle {
+            font-size: 0.95rem;
+            color: #d66886;
+            margin-top: 5px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
 
-    h2 {
-      color: var(--red-main);
-      font-size: 1.25rem;
-      margin-bottom: 14px;
-      border-bottom: 2px dashed rgba(201, 151, 28, 0.5);
-      padding-bottom: 6px;
-    }
+        /* 3. 按鈕網格 (Grid) 布局 */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            width: 100%;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
 
-    label {
-      display: block;
-      font-weight: 700;
-      font-size: 0.9rem;
-      margin-bottom: 6px;
-      margin-top: 10px;
-    }
+        /* 4. 按鈕基礎與 Hover 動畫 */
+        .btn-card {
+            text-decoration: none;
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            border-radius: 22px;
+            padding: 22px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+            backdrop-filter: blur(6px);
+            min-height: 112px;
+        }
 
-    input, select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 2px solid #d7b97c;
-      background: #fffdf7;
-      font-family: inherit;
-      font-size: 0.95rem;
-      color: var(--ink);
-    }
+        /* 解鎖按鈕特效 */
+        .btn-card.unlocked {
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(255, 143, 171, 0.22);
+        }
 
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--red-main);
-    }
+        .btn-card.unlocked::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.7), 
+                transparent
+            );
+            transition: 0.6s;
+        }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      width: 100%;
-      margin-top: 16px;
-      padding: 12px 18px;
-      border: 2px solid var(--gold);
-      border-radius: 12px;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
+        .btn-card.unlocked:hover::before {
+            left: 100%;
+        }
 
-    .btn:active { transform: scale(0.97); }
+        .btn-card.unlocked:hover {
+            transform: translateY(-8px) scale(1.03);
+            border-color: var(--accent-pink);
+            box-shadow: 0 12px 28px rgba(255, 93, 143, 0.32),
+                        0 0 15px rgba(255, 194, 209, 0.5);
+            background: linear-gradient(145deg, #ffffff, #ffe5ec);
+        }
 
-    .btn-red {
-      background: linear-gradient(135deg, #d32f2f, #9a0007);
-      color: #fff8e1;
-      box-shadow: 0 5px 15px rgba(183, 28, 28, 0.35);
-    }
+        .btn-card.unlocked .badge {
+            background-color: var(--soft-pink);
+            color: var(--accent-pink);
+            border: 1px solid var(--bright-pink);
+            font-weight: 700;
+        }
 
-    .btn-blue {
-      background: linear-gradient(135deg, #1976d2, #0d47a1);
-      color: #fff;
-      box-shadow: 0 5px 15px rgba(21, 101, 192, 0.35);
-    }
+        .btn-card.unlocked .title {
+            color: var(--text-main);
+            font-weight: 700;
+        }
 
-    .btn-gold {
-      background: linear-gradient(135deg, #ffd54f, #f9a825);
-      color: #3e2723;
-      border-color: #8d6e63;
-    }
+        /* 5. 未解鎖按鈕 */
+        .btn-card.locked {
+            background: var(--locked-bg);
+            border: 2px dashed var(--locked-border);
+            opacity: 0.78;
+            cursor: not-allowed;
+        }
 
-    .hidden { display: none !important; }
+        .btn-card.locked:hover {
+            transform: translateY(-3px);
+            border-color: var(--bright-pink);
+            opacity: 0.95;
+        }
 
-    /* Khu vực thông tin phòng */
-    .room-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      background: #fff3cd;
-      border: 2px solid var(--gold-dark);
-      border-radius: 12px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
-    }
+        .btn-card.locked .badge {
+            background-color: rgba(255, 255, 255, 0.75);
+            color: var(--text-muted);
+            border: 1px solid rgba(255, 179, 198, 0.6);
+        }
 
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      background: var(--red-main);
-      color: var(--gold);
-    }
+        .btn-card.locked .title {
+            color: var(--text-muted);
+        }
 
-    /* Danh sách 2 đội */
-    .teams-board {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 16px;
-    }
+        .lock-icon {
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
 
-    .team-box {
-      border-radius: 12px;
-      padding: 12px;
-      min-height: 120px;
-    }
+        /* 內容元件細節 */
+        .badge {
+            font-size: 0.75rem;
+            padding: 3px 11px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
 
-    .team-red {
-      background: rgba(229, 57, 53, 0.1);
-      border: 2px solid var(--red-bright);
-    }
+        .title {
+            font-size: 0.95rem;
+            line-height: 1.3;
+        }
 
-    .team-blue {
-      background: rgba(33, 150, 243, 0.1);
-      border: 2px solid var(--blue-bright);
-    }
+        /* 6. 動畫關鍵影格 */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
 
-    .team-title {
-      font-weight: 800;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-    }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
 
-    .player-pill {
-      display: inline-block;
-      background: #fff;border: 1px solid rgba(0, 0, 0, 0.15);
-      border-radius: 999px;
-      padding: 4px 10px;
-      margin: 3px;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
+        /* 7. 響應式 (RWD) */
+        @media (max-width: 900px) {
+            .grid-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
 
-    /* Sân đấu kéo co */
-    .arena {
-      position: relative;
-      height: 190px;
-      background: linear-gradient(180deg, #ffe9b8 0%, #e6c687 68%, #8d6e63 68%, #6d4c41 100%);
-      border: 3px solid var(--ink);
-      border-radius: 16px;
-      overflow: hidden;
-      margin: 16px 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+        @media (max-width: 600px) {
+            .grid-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+            
+            .btn-card {
+                padding: 16px 10px;
+                min-height: 95px;
+                border-radius: 18px;
+            }
 
-    /* Vạch kẻ ranh giới ở giữa */
-    .center-line {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 4px;
-      background: repeating-linear-gradient(180deg, #fff 0 12px, #b71c1c 12px 24px);
-      transform: translateX(-50%);
-      z-index: 1;
-    }
-
-    .win-zone {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 14%;
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      padding-top: 8px;
-      font-weight: 800;
-      font-size: 0.78rem;
-      letter-spacing: 0.5px;
-    }
-    .win-left { left: 0; background: rgba(183, 28, 28, 0.22); color: var(--red-main); }
-    .win-right { right: 0; background: rgba(21, 101, 192, 0.22); color: var(--blue-team); }
-
-    /* Sợi dây thừng và dải lụa đỏ */
-    .rope-assembly {
-      position: relative;
-      width: 140%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 2;
-    }
-
-    .rope {
-      width: 100%;
-      height: 14px;
-      border-radius: 8px;
-      background: repeating-linear-gradient(
-        60deg,
-        #c89d54 0px,
-        #c89d54 8px,
-        #9c6b27 8px,
-        #9c6b27 16px
-      );
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
-      position: relative;
-    }
-
-    .red-ribbon {
-      position: absolute;
-      left: 50%;
-      top: -6px;
-      transform: translateX(-50%);
-      width: 18px;
-      height: 54px;
-      background: linear-gradient(180deg, #ff1744, #b71c1c);
-      border: 2px solid var(--gold);
-      border-radius: 4px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
-    }
-
-    .pullers-group {
-      position: absolute;
-      top: -34px;
-      display: flex;
-      gap: 10px;
-      font-size: 2rem;
-      user-select: none;
-    }
-    .pullers-left { right: 54%; }
-    .pullers-right { left: 54%; }
-
-    /* Thanh lực kéo */
-    .controls-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    .pull-btn {
-      padding: 20px;
-      font-size: 1.25rem;
-      border-radius: 14px;
-      user-select: none;
-    }
-
-    .status-banner {
-      text-align: center;
-      font-size: 1.2rem;
-      font-weight: 800;
-      padding: 12px;
-      border-radius: 12px;
-      background: #fff3cd;border: 2px solid var(--gold-dark);
-      margin-bottom: 12px;
-    }
-
-    .note {
-      font-size: 0.84rem;
-      color: #6d4c41;
-      margin-top: 8px;
-      line-height: 1.5;
-    }
-
-    .msg-error {
-      color: var(--red-main);
-      font-weight: 700;
-      margin-top: 10px;
-      font-size: 0.9rem;
-    }
-
-    @media (max-width: 600px) {
-      .teams-board, .controls-row {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+            .title {
+                font-size: 0.85rem;
+            }
+            
+            .profile-name {
+                font-size: 1.55rem;
+            }
+        }
+    </style>
 </head>
 <body>
 
-  <header class="festival-banner">
-    <h1>KÉO CO DÂN GIAN VIỆT NAM</h1>
-    <p>Hội Làng Truyền Thống • 4 – 10 Người Chơi • Chia 2 Đội Tranh Tài</p>
-  </header>
+    <div class="container">
+        <!-- 1. 中央個人資訊區塊 -->
+        <section class="profile-section">
+            <div class="avatar-wrapper">
+                <img src="https://api.dicebear.com/7.x/bottts/svg?seed=CutePink&backgroundColor=ffd6e0" alt="大頭貼" class="avatar">
+            </div>
+            <h1 class="profile-name">TO UYEN ♡</h1>
+            <p class="profile-subtitle">Web Programming Portfolio</p>
+        </section>
 
-  <main class="container">
-    <!-- MÀN HÌNH 1: SẢNH CHỜ (TẠO PHÒNG / VÀO PHÒNG) -->
-    <section id="lobby-screen" class="grid-2">
-      <!-- Tạo phòng -->
-      <div class="card">
-        <h2>🏮 Tạo Phòng Mới</h2>
-        <label for="host-name">Tên người tạo phòng</label>
-        <input id="host-name" type="text" placeholder="VD: Anh Ba Làng Gốm" maxlength="20" />
+        <!-- 2. 16個任務關卡按鈕區塊 -->
+        <main class="grid-container">
+            
+            <!-- 已解鎖按鈕 01 ~ 09 -->
+            <a href="w1/index.html" class="btn-card unlocked">
+                <span class="badge">MISSION 01</span>
+                <span class="title">Week 1 - 數位名片</span>
+            </a>
 
-        <label for="room-size">Số lượng người chơi (chia đều 2 đội)</label>
-        <select id="room-size">
-          <option value="4">4 người (2 vs 2)</option>
-          <option value="6" selected>6 người (3 vs 3)</option>
-          <option value="8">8 người (4 vs 4)</option>
-          <option value="10">10 người (5 vs 5)</option>
-        </select>
+            <a href="w2/index.html" class="btn-card unlocked">
+                <span class="badge">MISSION 02</span>
+                <span class="title">Week 2 - 今天吃甚麼?</span>
+            </a>
 
-        <label for="create-pass">Mật khẩu phòng</label>
-        <input id="create-pass" type="text" placeholder="Đặt mật khẩu (VD: 1234)" maxlength="12" />
+            <a href="w3/index.html" class="btn-card unlocked">
+                <span class="badge">MISSION 03</span>
+                <span class="title">Week 3 - 迷因產生器</span>
+            </a>
 
-        <button class="btn btn-red" onclick="createRoom()">Tạo Phòng Hội Làng</button>
-        <p id="create-error" class="msg-error"></p>
-      </div>
+            <a href="w4/index.html" class="btn-card unlocked">
+                <span class="badge">MISSION 04</span>
+                <span class="title">Week 4 - Tên bài tập</span>
+            </a>
 
-      <!-- Tham gia phòng -->
-      <div class="card">
-        <h2>🚪 Tham Gia Phòng Có Sẵn</h2>
-        <label for="join-name">Tên của bạn</label>
-        <input id="join-name" type="text" placeholder="VD: Chị Tư Bến Đò" maxlength="20" />
+            <a href="w5/index.html" class="btn-card unlocked">
+                <span class="badge">MISSION 05</span>
+                <span class="title">Week 5 - Tên bài tập</span>
+            </a>
 
-        <label for="join-code">Mã phòng (4 ký tự)</label>
-        <input id="join-code" type="text" placeholder="VD: HL88" maxlength="6" style="text-transform: uppercase;" />
+            <a href="w6/index.html" class="btn-card unlocked">
+                <span class="badge">MISSION 06</span>
+                <span class="title">Week 6 - Tên bài tập</span>
+            </a>
 
-        <label for="join-pass">Mật khẩu phòng</label>
-        <input id="join-pass" type="password" placeholder="Nhập mật khẩu để vào phòng" maxlength="12" />
+            <a href="w7/index.html" class="btn-card unlocked">
+                <span class="badge">MISSION 07</span>
+                <span class="title">Week 7 - Tên bài tập</span>
+            </a>
 
-        <button class="btn btn-blue" onclick="joinRoom()">Nhập Mật Khẩu & Vào Phòng</button>
-        <p id="join-error" class="msg-error"></p>
-        <p class="note">
-          * Mẹo: Mở thêm tab trình duyệt mới rồi nhập <strong>Mã phòng + Mật khẩu</strong> vừa tạo để thêm người chơi thật, hoặc bấm nút <em>"Thêm người chơi mẫu"</em> trong phòng cho đủ đội hình.
-        </p>
-      </div>
-    </section>
+            <a href="w8/index.html" class="btn-card unlocked">
+                <span class="badge">MISSION 08</span>
+                <span class="title">Week 8 - Tên bài tập</span>
+            </a>
 
-    <!-- MÀN HÌNH 2: PHÒNG CHỜ & SÂN ĐẤU -->
-    <section id="room-screen" class="card hidden">
-      <div class="room-header">
-        <div><strong>Mã phòng:</strong> <span id="display-code" class="badge">----</span>
-          <strong style="margin-left:10px;">Mật khẩu:</strong> <span id="display-pass" class="badge" style="background:#5d4037;">----</span>
-        </div>
-        <div>
-          <span id="player-count-badge" class="badge" style="background:#2e7d32;">0/6 người</span>
-          <button class="btn btn-gold" style="width:auto; margin:0 0 0 8px; padding:6px 12px; font-size:0.85rem;" onclick="leaveRoom()">Rời phòng</button>
-        </div>
-      </div>
+            <a href="w9/index.html" class="btn-card unlocked">
+                <span class="badge">MISSION 09</span>
+                <span class="title">Week 9 - Tên bài tập</span>
+            </a>
 
-      <!-- Chia 2 đội -->
-      <div class="teams-board">
-        <div class="team-box team-red">
-          <div class="team-title" style="color:var(--red-main);">
-            <span>🚩 ĐỘI ĐỎ (Lửa Hồng)</span>
-            <span id="red-count">0</span>
-          </div>
-          <div id="red-players"></div>
-        </div>
-        <div class="team-box team-blue">
-          <div class="team-title" style="color:var(--blue-team);">
-            <span>💧 ĐỘI XANH (Sông Xanh)</span>
-            <span id="blue-count">0</span>
-          </div>
-          <div id="blue-players"></div>
-        </div>
-      </div>
+            <!-- 未解鎖按鈕 10 ~ 16 -->
+            <a href="javascript:void(0)" class="btn-card locked" onclick="event.preventDefault()">
+                <span class="lock-icon">🔒</span>
+                <span class="badge">MISSION 10</span>
+                <span class="title">Week 10 - 未解鎖</span>
+            </a>
 
-      <div id="waiting-controls" style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-        <button class="btn btn-gold" style="flex:1; margin-top:0;" onclick="addBotPlayer()">+ Thêm người chơi mẫu</button>
-        <button class="btn btn-red" style="flex:1; margin-top:0;" onclick="startGame()">🥁 Nổi Trống Bắt Đầu!</button>
-      </div>
+            <a href="javascript:void(0)" class="btn-card locked" onclick="event.preventDefault()">
+                <span class="lock-icon">🔒</span>
+                <span class="badge">MISSION 11</span>
+                <span class="title">Week 11 - 未解鎖</span>
+            </a>
 
-      <div id="game-status" class="status-banner">Đang chờ đủ người chơi (tối thiểu 4 người)...</div>
+            <a href="javascript:void(0)" class="btn-card locked" onclick="event.preventDefault()">
+                <span class="lock-icon">🔒</span>
+                <span class="badge">MISSION 12</span>
+                <span class="title">Week 12 - 未解鎖</span>
+            </a>
 
-      <!-- Sân kéo co -->
-      <div class="arena">
-        <div class="win-zone win-left">ĐỎ THẮNG</div>
-        <div class="win-zone win-right">XANH THẮNG</div>
-        <div class="center-line"></div>
+            <a href="javascript:void(0)" class="btn-card locked" onclick="event.preventDefault()">
+                <span class="lock-icon">🔒</span>
+                <span class="badge">MISSION 13</span>
+                <span class="title">Week 13 - 未解鎖</span>
+            </a>
 
-        <div id="rope-assembly" class="rope-assembly">
-          <div id="pullers-left" class="pullers-group pullers-left"></div>
-          <div class="rope">
-            <div class="red-ribbon"></div>
-          </div>
-          <div id="pullers-right" class="pullers-group pullers-right"></div>
-        </div>
-      </div>
+            <a href="javascript:void(0)" class="btn-card locked" onclick="event.preventDefault()">
+                <span class="lock-icon">🔒</span>
+                <span class="badge">MISSION 14</span>
+                <span class="title">Week 14 - 未解鎖</span>
+            </a>
 
-      <!-- Nút kéo -->
-      <div class="controls-row">
-        <button id="btn-pull-red" class="btn btn-red pull-btn" onclick="pull('red')" disabled>
-          ← KÉO! (Phím A)
-        </button>
-        <button id="btn-pull-blue" class="btn btn-blue pull-btn" onclick="pull('blue')" disabled>
-          KÉO! (Phím L) →
-        </button>
-      </div>
+            <a href="javascript:void(0)" class="btn-card locked" onclick="event.preventDefault()">
+                <span class="lock-icon">🔒</span>
+                <span class="badge">MISSION 15</span>
+                <span class="title">Week 15 - 未解鎖</span>
+            </a>
 
-      <p class="note" style="text-align:center;">
-        Cách chơi: Khi trống hội điểm, hai đội liên tục bấm nút <strong>KÉO</strong> (hoặc nhấn phím <strong>A</strong> cho Đội Đỏ, phím <strong>L</strong> cho Đội Xanh). Kéo dải lụa đỏ vượt qua vạch đội mình để giành chiến thắng!
-      </p>
-    </section>
-  </main>
+            <a href="javascript:void(0)" class="btn-card locked" onclick="event.preventDefault()">
+                <span class="lock-icon">🔒</span>
+                <span class="badge">MISSION 16</span>
+                <span class="title">Week 16 - 未解鎖</span>
+            </a>
 
-  <script>
-    // ====== QUẢN LÝ PHÒNG QUA localStorage ======const STORAGE_PREFIX = 'keoco_vn_room_';
-    let currentRoomCode = null;
-    let gameActive = false;
-    let ropePos = 0; // -100 (Đỏ thắng) đến +100 (Xanh thắng)
-    let botTimer = null;
+        </main>
+    </div>
 
-    const vietNames = [
-      'Anh Hai', 'Chị Ba', 'Út Lành', 'Bác Tư', 'Cô Năm',
-      'Chú Sáu', 'Tí Đen', 'Tèo Em', 'Bảy Bảnh', 'Tám Tồ'
-    ];
-
-    function generateCode() {
-      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-      let code = '';
-      for (let i = 0; i < 4; i++) {
-        code += chars[Math.floor(Math.random() * chars.length)];
-      }
-      return code;
-    }
-
-    function saveRoom(room) {
-      localStorage.setItem(STORAGE_PREFIX + room.code, JSON.stringify(room));
-    }
-
-    function loadRoom(code) {
-      const raw = localStorage.getItem(STORAGE_PREFIX + code);
-      return raw ? JSON.parse(raw) : null;
-    }
-
-    // Tạo phòng mới
-    function createRoom() {
-      const hostName = document.getElementById('host-name').value.trim();
-      const maxPlayers = parseInt(document.getElementById('room-size').value, 10);
-      const password = document.getElementById('create-pass').value.trim();
-      const errEl = document.getElementById('create-error');
-      errEl.textContent = '';
-
-      if (!hostName) return errEl.textContent = 'Vui lòng nhập tên người tạo phòng!';
-      if (!password) return errEl.textContent = 'Vui lòng đặt mật khẩu cho phòng!';
-
-      const code = generateCode();
-      const room = {
-        code,
-        password,
-        maxPlayers,
-        players: [{ name: hostName, team: 'red', isBot: false }]
-      };
-
-      saveRoom(room);
-      enterRoom(room);
-    }
-
-    // Tham gia phòng bằng mã phòng + mật khẩu
-    function joinRoom() {
-      const name = document.getElementById('join-name').value.trim();
-      const code = document.getElementById('join-code').value.trim().toUpperCase();
-      const pass = document.getElementById('join-pass').value.trim();
-      const errEl = document.getElementById('join-error');
-      errEl.textContent = '';
-
-      if (!name || !code || !pass) {
-        return errEl.textContent = 'Vui lòng nhập đủ tên, mã phòng và mật khẩu!';
-      }
-
-      const room = loadRoom(code);
-      if (!room) return errEl.textContent = 'Không tìm thấy mã phòng này!';
-      if (room.password !== pass) return errEl.textContent = 'Sai mật khẩu phòng! Vui lòng thử lại.';
-      if (room.players.length >= room.maxPlayers) return errEl.textContent = 'Phòng đã đủ người chơi!';
-
-      // Tự động chia đội cân bằng
-      const redCount = room.players.filter(p => p.team === 'red').length;
-      const blueCount = room.players.filter(p => p.team === 'blue').length;
-      const team = redCount <= blueCount ? 'red' : 'blue';
-
-      room.players.push({ name, team, isBot: false });
-      saveRoom(room);
-      enterRoom(room);
-    }
-
-    function enterRoom(room) {
-      currentRoomCode = room.code;document.getElementById('lobby-screen').classList.add('hidden');
-      document.getElementById('room-screen').classList.remove('hidden');
-      ropePos = 0;
-      updateRopeUI();
-      renderRoom(room);
-    }
-
-    function leaveRoom() {
-      stopGameLoop();
-      currentRoomCode = null;
-      gameActive = false;
-      document.getElementById('room-screen').classList.add('hidden');
-      document.getElementById('lobby-screen').classList.remove('hidden');
-    }
-
-    function addBotPlayer() {
-      const room = loadRoom(currentRoomCode);
-      if (!room) return;
-      if (room.players.length >= room.maxPlayers) {
-        alert('Phòng đã đủ số lượng người chơi!');
-        return;
-      }
-      const redCount = room.players.filter(p => p.team === 'red').length;
-      const blueCount = room.players.filter(p => p.team === 'blue').length;
-      const team = redCount <= blueCount ? 'red' : 'blue';
-      const botName = vietNames[room.players.length % vietNames.length] + ' (Bot)';
-      room.players.push({ name: botName, team, isBot: true });
-      saveRoom(room);
-      renderRoom(room);
-    }
-
-    function renderRoom(room) {
-      document.getElementById('display-code').textContent = room.code;
-      document.getElementById('display-pass').textContent = room.password;
-      document.getElementById('player-count-badge').textContent = `${room.players.length}/${room.maxPlayers} người`;
-
-      const redTeam = room.players.filter(p => p.team === 'red');
-      const blueTeam = room.players.filter(p => p.team === 'blue');
-
-      document.getElementById('red-count').textContent = `${redTeam.length} người`;
-      document.getElementById('blue-count').textContent = `${blueTeam.length} người`;
-
-      document.getElementById('red-players').innerHTML = redTeam
-        .map(p => `<span class="player-pill">${p.name}</span>`).join('');
-      document.getElementById('blue-players').innerHTML = blueTeam
-        .map(p => `<span class="player-pill">${p.name}</span>`).join('');
-
-      // Render hình người kéo trên sân
-      document.getElementById('pullers-left').textContent = '🧑‍🌾'.repeat(Math.max(1, redTeam.length));
-      document.getElementById('pullers-right').textContent = '🧑‍🌾'.repeat(Math.max(1, blueTeam.length));
-
-      if (!gameActive) {
-        const status = document.getElementById('game-status');
-        if (room.players.length >= 4 && redTeam.length === blueTeam.length) {
-          status.textContent = '✅ Hai đội đã cân bằng! Bấm "Nổi Trống Bắt Đầu!" để thi đấu.';
-        } else {
-          status.textContent = `Cần tối thiểu 4 người và 2 đội bằng nhau để bắt đầu (Hiện có ${room.players.length} người).`;
-        }
-      }
-    }
-
-    // ====== LOGIC TRÒ CHƠI KÉO CO ======
-    function startGame() {
-      const room = loadRoom(currentRoomCode);
-      if (!room) return;
-      const redTeam = room.players.filter(p => p.team === 'red');const blueTeam = room.players.filter(p => p.team === 'blue');
-
-      if (room.players.length < 4) {
-        alert('Cần ít nhất 4 người chơi để bắt đầu trò chơi!');
-        return;
-      }
-      if (redTeam.length !== blueTeam.length) {
-        alert('Hai đội cần có số lượng người bằng nhau!');
-        return;
-      }
-
-      ropePos = 0;
-      updateRopeUI();
-      gameActive = true;
-      document.getElementById('btn-pull-red').disabled = false;
-      document.getElementById('btn-pull-blue').disabled = false;
-      document.getElementById('game-status').textContent = '🥁 DÔ TA! NÀO CÙNG KÉO!';
-
-      // Tự động kéo nhẹ nếu có Bot
-      stopGameLoop();
-      botTimer = setInterval(() => {
-        if (!gameActive) return;
-        const redBots = redTeam.filter(p => p.isBot).length;
-        const blueBots = blueTeam.filter(p => p.isBot).length;
-        if (redBots > 0 && Math.random() < 0.45) pull('red', redBots * 1.4);
-        if (blueBots > 0 && Math.random() < 0.45) pull('blue', blueBots * 1.4);
-      }, 320);
-    }
-
-    function stopGameLoop() {
-      if (botTimer) {
-        clearInterval(botTimer);
-        botTimer = null;
-      }
-    }
-
-    function pull(team, power = 6) {
-      if (!gameActive) return;
-      if (team === 'red') {
-        ropePos -= power;
-      } else {
-        ropePos += power;
-      }
-      ropePos = Math.max(-100, Math.min(100, ropePos));
-      updateRopeUI();
-
-      if (ropePos <= -100) {
-        finishGame('🚩 ĐỘI ĐỎ (Lửa Hồng) ĐÃ GIÀNH CHIẾN THẮNG! 🎉');
-      } else if (ropePos >= 100) {
-        finishGame('💧 ĐỘI XANH (Sông Xanh) ĐÃ GIÀNH CHIẾN THẮNG! 🎉');
-      }
-    }
-
-    function updateRopeUI() {
-      // Dịch chuyển dây thừng tối đa ±26% chiều ngang sân
-      const shiftPercent = (ropePos / 100) * 26;
-      document.getElementById('rope-assembly').style.transform = `translateX(${shiftPercent}%)`;
-    }
-
-    function finishGame(message) {
-      gameActive = false;
-      stopGameLoop();
-      document.getElementById('btn-pull-red').disabled = true;
-      document.getElementById('btn-pull-blue').disabled = true;
-      document.getElementById('game-status').textContent = message;
-    }
-
-    // Hỗ trợ bàn phím: A cho Đội Đỏ, L cho Đội Xanh
-    window.addEventListener('keydown', (e) => {
-      if (!gameActive) return;
-      if (e.key === 'a' || e.key === 'A') pull('red');
-      if (e.key === 'l' || e.key === 'L') pull('blue');
-    });
-
-    // Đồng bộ danh sách người chơi khi mở nhiều tab trên cùng trình duyệt
-    window.addEventListener('storage', (e) => {
-      if (currentRoomCode && e.key === STORAGE_PREFIX + currentRoomCode && e.newValue) {
-        renderRoom(JSON.parse(e.newValue));
-      }
-    });
-  </script>
 </body>
 </html>
